@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미라클 모닝</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title">미라클 모닝</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="dashboard">
+                    <div class="date-display"></div>
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" width="200" height="200">
+                            <circle class="progress-ring-bg" cx="100" cy="100" r="90" />
+                            <circle class="progress-ring-fill" cx="100" cy="100" r="90" />
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-percent">0%</span>
+                            <span class="progress-label">완료</span>
+                        </div>
+                    </div>
+                    <div class="streak-card">
+                        <span class="streak-flame">🔥</span>
+                        <span class="streak-count">0</span>
+                        <span class="streak-label">일 연속</span>
+                    </div>
+                    <button class="btn btn-primary start-routine-btn">루틴 시작하기</button>
+                </div>
+            </section>
+
+            <!-- Checklist View -->
+            <section id="checklist-view" class="view">
+                <div class="checklist">
+                    <div class="checklist-header">
+                        <h2>오늘의 루틴</h2>
+                        <div class="checklist-progress">
+                            <span class="completed-count">0</span>/<span class="total-count">6</span>
+                        </div>
+                    </div>
+                    <ul class="routine-list"></ul>
+                    <div class="add-routine">
+                        <input type="text" class="add-routine-input" placeholder="새 루틴 추가...">
+                        <button class="btn btn-secondary add-routine-btn">+</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timer View -->
+            <section id="timer-view" class="view">
+                <div class="timer">
+                    <select class="timer-activity-select"></select>
+                    <div class="timer-display-container">
+                        <svg class="timer-ring" width="280" height="280">
+                            <circle class="timer-ring-bg" cx="140" cy="140" r="130" />
+                            <circle class="timer-ring-fill" cx="140" cy="140" r="130" />
+                        </svg>
+                        <div class="timer-display">
+                            <span class="timer-minutes">00</span>
+                            <span class="timer-separator">:</span>
+                            <span class="timer-seconds">00</span>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn-icon timer-reset-btn">
+                            <span>↺</span>
+                        </button>
+                        <button class="btn btn-primary timer-start-btn">
+                            <span class="play-icon">▶</span>
+                            <span class="pause-icon" style="display:none;">⏸</span>
+                        </button>
+                        <button class="btn btn-icon timer-complete-btn">
+                            <span>✓</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meditation View -->
+            <section id="meditation-view" class="view">
+                <div class="meditation">
+                    <h2 class="meditation-title">호흡 명상</h2>
+                    <div class="breathing-container">
+                        <div class="breathing-circle">
+                            <span class="breathing-text">시작</span>
+                        </div>
+                    </div>
+                    <div class="breathing-stats">
+                        <span class="breathing-cycle">0</span> 사이클
+                    </div>
+                    <div class="meditation-controls">
+                        <select class="meditation-duration-select">
+                            <option value="60">1분</option>
+                            <option value="180">3분</option>
+                            <option value="300" selected>5분</option>
+                            <option value="600">10분</option>
+                        </select>
+                        <button class="btn btn-primary meditation-start-btn">명상 시작</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress View -->
+            <section id="progress-view" class="view">
+                <div class="progress-page">
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <span class="stat-value current-streak">0</span>
+                            <span class="stat-label">현재 연속</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value best-streak">0</span>
+                            <span class="stat-label">최고 기록</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value total-days">0</span>
+                            <span class="stat-label">총 완료일</span>
+                        </div>
+                    </div>
+                    <div class="weekly-chart">
+                        <h3>이번 주</h3>
+                        <div class="chart-bars"></div>
+                        <div class="chart-labels"></div>
+                    </div>
+                    <div class="monthly-calendar">
+                        <h3>이번 달</h3>
+                        <div class="calendar-grid"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#dashboard" class="nav-item active" data-view="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">홈</span>
+            </a>
+            <a href="#checklist" class="nav-item" data-view="checklist">
+                <span class="nav-icon">✓</span>
+                <span class="nav-label">체크리스트</span>
+            </a>
+            <a href="#timer" class="nav-item" data-view="timer">
+                <span class="nav-icon">⏱</span>
+                <span class="nav-label">타이머</span>
+            </a>
+            <a href="#meditation" class="nav-item" data-view="meditation">
+                <span class="nav-icon">🧘</span>
+                <span class="nav-label">명상</span>
+            </a>
+            <a href="#progress" class="nav-item" data-view="progress">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">기록</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Audio for timer completion -->
+    <audio id="timer-audio" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleWUkEz2N0e6xeVUQDk6b3N+jaEgNJm7J5L96SQAiXLPowY1tGAlGm+TUhGc3AGy07M95Rg8oZLnlwYZaAABOq+rIe1AEMmvA68B9RwAAT6zq0IFOADRuwOe8e0YAR6fn0YVRADVwwOO5eUUAQ6Xl1YpVADZyv9+1dkIAPqPl2o9bADh0vdqwcT4ANaHm35ZhADt3utWqbDkAMJ/n5JxoAD56t9CjZjUALJzo6aJuAEB8tcuhYjEAKJrp7qlzAEN/ssacXSwAI5fq87F5AEaBr8GWVycAHpPr+Lh/AEmErbyQUCEAGI/s/b6FAEyHqreJSRsAEors/8WLAE6Jp7GCQxQACILs/8yRAFCLpKp7PRAABHzs/9KXAFKNn6NyNgAAdXTu/9idAFSQm5xqMAAAaWnu/96jAFaSl5VjKgAAXV3u/+OpAFiUkY5bJAAAUFHu/+ivAFqWi4dTHgAARUXu/+21AFqYhIBLGAAAOjnu//K7AF2ag3hEEgAALi7u//fBAGCcfXA9CwAAIiLu//zHAGKeeWk2BQAAFhbu//DNAGW" type="audio/wav">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/checklist.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/meditation.js"></script>
+    <script src="js/progress.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
